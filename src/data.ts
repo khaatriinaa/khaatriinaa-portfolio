@@ -5,14 +5,14 @@
 export const site = {
   brand: 'KhatDev',
   name: 'Khat',
-  role: "I'M A WEB DEVELOPER",
+  role: 'ASPIRING SOFTWARE ENGINEER',
   headlineIntro: "Hi, I'm",
-  headlineRest: 'I build things for the web.',
+  headlineRest: 'I build things for the web and beyond.',
   blurb:
-    'A passionate web developer specializing in building exceptional digital experiences with modern technologies.',
-  email: 'hello@khat.dev',
-  phone: '+63 900 000 0000',
-  location: 'Batangas, Philippines',
+    'A Computer Science student who builds user-centered web and mobile apps — hands-on with React and Next.js on the front end, Node.js and Supabase on the back, and currently exploring Python for data science.',
+  email: 'khatrinagonzales4@gmail.com',
+  phone: '+63 947 108 7482',
+  location: 'Ibaan, Batangas, Philippines',
   resumeUrl: '/Gonzales_Resume.pdf',
   socials: [
     { label: 'GitHub', href: 'https://github.com/', icon: 'github' },
@@ -31,15 +31,15 @@ export const navLinks = [
 ]
 
 export const stats = [
-  { value: '4+', label: 'Years Experience', icon: 'calendar' },
-  { value: '50+', label: 'Projects Completed', icon: 'code' },
-  { value: '30+', label: 'Happy Clients', icon: 'smile' },
-  { value: '100%', label: 'Client Satisfaction', icon: 'shield' },
+  { value: '3+', label: 'Projects Built', icon: 'code' },
+  { value: '10+', label: 'DataCamp Courses', icon: 'shield' },
+  { value: '2', label: 'Seminars Attended', icon: 'calendar' },
+  { value: '15+', label: 'Tools & Technologies', icon: 'smile' },
 ]
 
 export const aboutParagraphs = [
-  'With 4+ years of experience in web development, I help businesses and individuals bring their ideas to life through clean, efficient, and user-friendly code.',
-  'I enjoy working across the whole stack — from pixel-perfect interfaces to the APIs and databases behind them — and I care deeply about performance, accessibility, and developer experience.',
+  "I'm a Computer Science student with hands-on experience building web and mobile applications — from pixel-perfect front-ends in React and Next.js to back-ends powered by Node.js and Supabase.",
+  "I care about building user-centered products, and I'm currently expanding into Python for data science while exploring how AI can make applications smarter and more personalized.",
 ]
 
 export interface Skill {
@@ -50,15 +50,15 @@ export interface Skill {
 }
 
 export const skills: Skill[] = [
-  { name: 'HTML', level: 95, color: '#e34f26', short: 'H' },
-  { name: 'CSS', level: 90, color: '#1572b6', short: 'C' },
-  { name: 'JavaScript', level: 90, color: '#f7df1e', short: 'JS' },
-  { name: 'TypeScript', level: 85, color: '#3178c6', short: 'TS' },
-  { name: 'React.js', level: 85, color: '#61dafb', short: 'R' },
+  { name: 'JavaScript', level: 85, color: '#f7df1e', short: 'JS' },
+  { name: 'TypeScript', level: 80, color: '#3178c6', short: 'TS' },
+  { name: 'React', level: 85, color: '#61dafb', short: 'R' },
   { name: 'Next.js', level: 80, color: '#ffffff', short: 'N' },
-  { name: 'Tailwind CSS', level: 90, color: '#38bdf8', short: 'T' },
-  { name: 'Node.js', level: 80, color: '#83cd29', short: 'N' },
-  { name: 'Git', level: 85, color: '#f05033', short: 'G' },
+  { name: 'Tailwind CSS', level: 80, color: '#38bdf8', short: 'T' },
+  { name: 'Node.js', level: 70, color: '#83cd29', short: 'N' },
+  { name: 'Supabase', level: 75, color: '#3ecf8e', short: 'S' },
+  { name: 'Python', level: 60, color: '#3776ab', short: 'Py' },
+  { name: 'Git', level: 80, color: '#f05033', short: 'G' },
 ]
 
 export interface Project {
@@ -74,25 +74,28 @@ export interface Project {
 export const projects: Project[] = [
   {
     index: '01',
-    title: 'E-Commerce Platform',
-    description: 'Full-stack e-commerce solution with modern UI/UX.',
-    tags: ['Next.js', 'TypeScript', 'Tailwind'],
+    title: 'Lasallia',
+    description:
+      "AI-powered hybrid rule-based and NLP-driven library assistant with personalized, content-based book recommendations and a real-time catalog, built for our university's Learning Resource Center.",
+    tags: ['Next.js', 'TypeScript', 'Supabase', 'OpenAI'],
     href: '#',
     gradient: 'linear-gradient(135deg, #1b1038 0%, #4c2a9e 55%, #7c5dfa 100%)',
   },
   {
     index: '02',
-    title: 'Task Management App',
-    description: 'Collaborative task management application.',
-    tags: ['React', 'Node.js', 'PostgreSQL'],
+    title: 'Fursure',
+    description:
+      'A web platform connecting pet owners with trusted pet care service providers — book services in a few taps, and providers manage listings and bookings all in one place.',
+    tags: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind'],
     href: '#',
     gradient: 'linear-gradient(135deg, #101b38 0%, #24449e 55%, #4f7dfa 100%)',
   },
   {
     index: '03',
-    title: 'Crypto Dashboard',
-    description: 'Real-time cryptocurrency tracking dashboard.',
-    tags: ['React', 'Charts', 'REST API'],
+    title: 'StylePick',
+    description:
+      'An e-commerce mobile store system that lets customers buy and sell products right from their mobile devices.',
+    tags: ['React Native', 'TypeScript', 'Expo', 'Supabase'],
     href: '#',
     gradient: 'linear-gradient(135deg, #0d2430 0%, #0e5e63 55%, #22c1a8 100%)',
   },
