@@ -19,6 +19,7 @@
   --radius-sm: 10px;
   --container: 1120px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-h: 5rem;
 }
 
 /* ==================================================================
@@ -85,7 +86,7 @@ p {
 
 .section {
   padding: clamp(4rem, 9vw, 6.5rem) 0;
-  scroll-margin-top: 5rem;
+  scroll-margin-top: var(--header-h);
 }
 
 .section--alt {
@@ -202,12 +203,10 @@ p {
   padding: 0.9rem 0;
   transition:
     background 0.3s var(--ease),
-    padding 0.3s var(--ease),
     box-shadow 0.3s var(--ease);
 }
 
 .header--scrolled {
-  padding: 0.55rem 0;
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);

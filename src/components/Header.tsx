@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { navLinks, site } from '../data'
 import Icon from './Icon'
 
 export default function Header() {
+  const headerRef = useRef<HTMLElement>(null)
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('#home')
@@ -12,6 +13,22 @@ export default function Header() {
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Keep --header-h in sync with the real, rendered header height so
+  // anchor scrolling (scroll-margin-top) lands sections exactly below it
+  useEffect(() => {
+    const header = headerRef.current
+    if (!header) return
+
+    const setHeaderHeight = () => {
+      document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`)
+    }
+
+    setHeaderHeight()
+    const observer = new ResizeObserver(setHeaderHeight)
+    observer.observe(header)
+    return () => observer.disconnect()
   }, [])
 
   // Highlight the nav link of the section currently in view
@@ -41,7 +58,7 @@ export default function Header() {
   }, [open])
 
   return (
-    <header className={`header ${scrolled ? 'header--scrolled' : ''}`}>
+    <header ref={headerRef} className={`header ${scrolled ? 'header--scrolled' : ''}`}>
       <div className="container header__inner">
         <a href="#home" className="brand" onClick={() => setOpen(false)}>
           <span className="brand__mark">
