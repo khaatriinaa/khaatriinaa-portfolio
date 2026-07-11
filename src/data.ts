@@ -13,7 +13,7 @@ export const site = {
   email: 'hello@khat.dev',
   phone: '+63 900 000 0000',
   location: 'Batangas, Philippines',
-  resumeUrl: '#', // link your CV / resume file here
+  resumeUrl: '/Gonzales_Resume.pdf',
   socials: [
     { label: 'GitHub', href: 'https://github.com/', icon: 'github' },
     { label: 'LinkedIn', href: 'https://linkedin.com/', icon: 'linkedin' },

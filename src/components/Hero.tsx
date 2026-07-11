@@ -25,7 +25,7 @@ export default function Hero() {
             <a href="#projects" className="btn btn--primary">
               View My Work <Icon name="arrow" size={16} />
             </a>
-            <a href={site.resumeUrl} className="btn btn--ghost">
+            <a href={site.resumeUrl} download className="btn btn--ghost">
               Download CV <Icon name="download" size={16} />
             </a>
           </div>
