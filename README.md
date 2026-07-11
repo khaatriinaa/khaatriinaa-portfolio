@@ -1,75 +1,38 @@
-# React + TypeScript + Vite
+# Khatrina — Portfolio Template
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Dark, modern developer portfolio (React 19 + TypeScript + Vite). Fully responsive with scroll-reveal animations, animated skill bars, floating hero code card, sticky header with active-section highlighting, and a mobile menu.
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev      # local dev server
+npm run build    # production build (dist/)
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Customize (everything lives in `src/data.ts`)
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- **Your info** — name, brand, blurb, email, phone, socials, CV link → `site`
+- **Nav** — `navLinks`
+- **Stats** — `stats` (About section cards)
+- **Skills** — `skills` (name, level %, brand color, chip label)
+- **Projects** — `projects` (title, description, tags, link, thumbnail gradient)
+- **Testimonial** — `testimonial`
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Add your photo
 
+In `src/components/Hero.tsx`, replace the placeholder block with:
+
+```tsx
+import photo from '../assets/hero.png'
+// ...
+<img src={photo} alt="Khat" className="hero__photo" />
 ```
+
+## Wire up the contact form
+
+The form is client-side only. In `src/components/Contact.tsx` → `handleSubmit`, POST to your backend, Formspree, or EmailJS.
+
+## Theming
+
+All colors, fonts, radii, and easing are CSS variables at the top of `src/index.css` (`:root`). Change `--accent` / `--gradient` to re-skin the whole site.
