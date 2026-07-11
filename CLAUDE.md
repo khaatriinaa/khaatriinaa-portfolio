@@ -55,5 +55,4 @@ Conventional Commits: `feat(scope):`, `fix:`, `style:`, `chore:`, `docs:`. One l
 ## Gotchas
 
 - The contact form is client-side only (`handleSubmit` just sets state). Wiring it to a backend/Formspree/EmailJS is a known TODO — don't fake a submission success against a real endpoint.
-- The hero photo is a placeholder `div`; the swap-in pattern is documented in `Hero.tsx` comments and README.
-- `resumeUrl` in `data.ts` is `'#'` until a real CV link is added.
+- The hero photo (`src/assets/Formal.png`) and CV (`public/Gonzales_Resume.pdf`, linked via `resumeUrl` in `data.ts`) are both wired up — no longer placeholders.
