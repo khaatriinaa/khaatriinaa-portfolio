@@ -353,7 +353,7 @@ p {
    Hero
 ================================================================== */
 .hero {
-  padding-top: clamp(7rem, 14vw, 9.5rem);
+  padding-top: calc(var(--header-h) + clamp(0.75rem, 2vw, 1.5rem));
   position: relative;
   overflow: clip;
 }
