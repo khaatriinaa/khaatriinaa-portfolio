@@ -1,3 +1,4 @@
+import photo from '../assets/Formal.png'
 import { site, skills } from '../data'
 import Icon from './Icon'
 
@@ -50,11 +51,7 @@ export default function Hero() {
           <div className="hero__orb" aria-hidden="true" />
           <div className="hero__dots" aria-hidden="true" />
 
-          {/* Swap this block for your photo:
-              <img src={photo} alt="Khat" className="hero__photo" /> */}
-          <div className="hero__photo hero__photo--placeholder" aria-hidden="true">
-            <Icon name="code" size={56} />
-          </div>
+          <img src={photo} alt={site.name} className="hero__photo" />
 
           <div className="code-card" aria-hidden="true">
             <div className="code-card__bar">
