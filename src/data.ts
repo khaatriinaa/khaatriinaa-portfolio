@@ -62,6 +62,58 @@ export const skills: Skill[] = [
   { name: 'Git', level: 80, color: '#f05033', short: 'G' },
 ]
 
+export interface SkillCategory {
+  title: string
+  items: Skill[]
+}
+
+export const skillCategories: SkillCategory[] = [
+  {
+    title: 'Frontend',
+    items: [
+      { name: 'React', level: 85, color: '#61dafb', short: 'R' },
+      { name: 'Next.js', level: 80, color: '#ffffff', short: 'N' },
+      { name: 'TypeScript', level: 80, color: '#3178c6', short: 'TS' },
+      { name: 'Tailwind CSS', level: 80, color: '#38bdf8', short: 'T' },
+      { name: 'HTML', level: 85, color: '#e34f26', short: 'H' },
+      { name: 'CSS', level: 80, color: '#1572b6', short: 'C' },
+      { name: 'JavaScript', level: 85, color: '#f7df1e', short: 'JS' },
+    ],
+  },
+  {
+    title: 'Backend & DB',
+    items: [
+      { name: 'Node.js', level: 70, color: '#83cd29', short: 'N' },
+      { name: 'Express', level: 65, color: '#9aa0bb', short: 'Ex' },
+      { name: 'Supabase', level: 75, color: '#3ecf8e', short: 'S' },
+      { name: 'PostgreSQL', level: 60, color: '#336791', short: 'Pg' },
+      { name: 'Railway', level: 55, color: '#a855f7', short: 'Ry' },
+    ],
+  },
+  {
+    title: 'Mobile',
+    items: [{ name: 'React Native (Expo)', level: 70, color: '#61dafb', short: 'RN' }],
+  },
+  {
+    title: 'Tools',
+    items: [
+      { name: 'Git & GitHub', level: 80, color: '#f05033', short: 'G' },
+      { name: 'Figma', level: 70, color: '#a259ff', short: 'Fg' },
+      { name: 'VS Code', level: 80, color: '#007acc', short: 'VS' },
+    ],
+  },
+  {
+    title: 'Dev Workflow',
+    items: [
+      { name: 'Claude', level: 90, color: '#da7756', short: 'Cl' },
+      { name: 'ChatGPT', level: 85, color: '#10a37f', short: 'Ch' },
+      { name: 'GitHub Copilot', level: 80, color: '#8957e5', short: 'Co' },
+      { name: 'Gemini', level: 75, color: '#4285f4', short: 'Ge' },
+      { name: 'Vercel', level: 70, color: '#ffffff', short: 'V' },
+    ],
+  },
+]
+
 export interface Project {
   index: string
   title: string

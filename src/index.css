@@ -742,64 +742,82 @@ p {
 /* ==================================================================
    Skills
 ================================================================== */
-.skills__grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.6rem 2.4rem;
-}
-
-.skill__head {
+.skills__filters {
   display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  margin-bottom: 0.65rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 2.4rem;
 }
 
-.skill__icon {
+.skills__filter {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.5rem 1.1rem;
+  cursor: pointer;
+  transition:
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    background 0.2s var(--ease);
+}
+
+.skills__filter:hover {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.skills__filter--active {
+  color: #fff;
+  background: var(--gradient);
+  border-color: transparent;
+}
+
+.skills__grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.55rem 1.1rem 0.55rem 0.55rem;
+  transition:
+    transform 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+
+.skill-chip:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--chip, var(--accent)) 55%, var(--border));
+}
+
+.skill-chip__icon {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: var(--card);
-  border: 1px solid var(--border);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg-alt);
   color: var(--chip, var(--accent-soft));
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.skill-chip__name {
+  font-size: 0.88rem;
   font-weight: 600;
-}
-
-.skill__name {
-  font-weight: 600;
-  font-size: 0.92rem;
-}
-
-.skill__level {
-  margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--muted);
-}
-
-.skill__track {
-  height: 7px;
-  border-radius: 99px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  overflow: hidden;
-}
-
-.skill__fill {
-  display: block;
-  height: 100%;
-  width: 0;
-  border-radius: inherit;
-  background: var(--gradient);
-  transition: width 1.1s var(--ease) 0.25s;
-}
-
-.skill.visible .skill__fill {
-  width: var(--level);
 }
 
 /* ==================================================================
@@ -1175,10 +1193,6 @@ p {
     min-height: 320px;
   }
 
-  .skills__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .projects__grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1210,7 +1224,6 @@ p {
 }
 
 @media (max-width: 620px) {
-  .skills__grid,
   .projects__grid,
   .about__stats {
     grid-template-columns: 1fr;
@@ -1256,9 +1269,5 @@ p {
   .reveal {
     opacity: 1;
     transform: none;
-  }
-
-  .skill__fill {
-    width: var(--level);
   }
 }

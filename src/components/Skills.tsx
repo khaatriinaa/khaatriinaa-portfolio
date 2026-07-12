@@ -1,8 +1,16 @@
-import { skills } from '../data'
+import { useState } from 'react'
+import { skillCategories } from '../data'
 import { useReveal } from '../hooks/useReveal'
 
 export default function Skills() {
   const ref = useReveal<HTMLElement>()
+  const [active, setActive] = useState('All')
+
+  const filters = ['All', ...skillCategories.map((cat) => cat.title)]
+  const visibleSkills =
+    active === 'All'
+      ? skillCategories.flatMap((cat) => cat.items)
+      : (skillCategories.find((cat) => cat.title === active)?.items ?? [])
 
   return (
     <section id="skills" className="section" ref={ref}>
@@ -15,36 +23,29 @@ export default function Skills() {
           <span className="section__underline" aria-hidden="true" />
         </div>
 
-        <div className="skills__grid">
-          {skills.map((skill, i) => (
-            <div
-              key={skill.name}
-              className="skill reveal"
-              style={{ transitionDelay: `${(i % 3) * 100}ms` }}
+        <div className="skills__filters">
+          {filters.map((filter) => (
+            <button
+              key={filter}
+              type="button"
+              className={`skills__filter ${active === filter ? 'skills__filter--active' : ''}`}
+              onClick={() => setActive(filter)}
             >
-              <div className="skill__head">
-                <span
-                  className="skill__icon"
-                  style={{ '--chip': skill.color } as React.CSSProperties}
-                >
-                  {skill.short}
-                </span>
-                <span className="skill__name">{skill.name}</span>
-                <span className="skill__level">{skill.level}%</span>
-              </div>
-              <div
-                className="skill__track"
-                role="progressbar"
-                aria-valuenow={skill.level}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-label={`${skill.name} proficiency`}
+              {filter}
+            </button>
+          ))}
+        </div>
+
+        <div className="skills__grid">
+          {visibleSkills.map((skill) => (
+            <div key={skill.name} className="skill-chip">
+              <span
+                className="skill-chip__icon"
+                style={{ '--chip': skill.color } as React.CSSProperties}
               >
-                <span
-                  className="skill__fill"
-                  style={{ '--level': `${skill.level}%` } as React.CSSProperties}
-                />
-              </div>
+                {skill.short}
+              </span>
+              <span className="skill-chip__name">{skill.name}</span>
             </div>
           ))}
         </div>
