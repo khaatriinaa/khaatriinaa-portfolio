@@ -920,12 +920,18 @@ p {
   border-radius: 999px;
 }
 
+.project-card__links {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: auto;
+  padding-top: 0.8rem;
+}
+
 .project-card__link {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  margin-top: auto;
-  padding-top: 0.8rem;
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--accent-soft);

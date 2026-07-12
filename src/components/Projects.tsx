@@ -37,9 +37,26 @@ export default function Projects() {
                     </span>
                   ))}
                 </div>
-                <a href={project.href} className="project-card__link">
-                  View Project <Icon name="arrow" size={15} />
-                </a>
+                <div className="project-card__links">
+                  <a
+                    href={project.githubUrl}
+                    className="project-card__link"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <Icon name="github" size={15} /> Code
+                  </a>
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      className="project-card__link"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Live <Icon name="arrow" size={15} />
+                    </a>
+                  )}
+                </div>
               </div>
             </article>
           ))}

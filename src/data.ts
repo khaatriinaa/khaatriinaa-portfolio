@@ -119,7 +119,9 @@ export interface Project {
   title: string
   description: string
   tags: string[]
-  href: string
+  githubUrl: string
+  /** Leave empty for projects with no deployed/live version (e.g. mobile-only apps) */
+  liveUrl: string
   /** CSS gradient used for the preview thumbnail — swap for an <img> if you have screenshots */
   gradient: string
 }
@@ -131,7 +133,8 @@ export const projects: Project[] = [
     description:
       "AI-powered hybrid rule-based and NLP-driven library assistant with personalized, content-based book recommendations and a real-time catalog, built for our university's Learning Resource Center.",
     tags: ['Next.js', 'TypeScript', 'Supabase', 'OpenAI'],
-    href: '#',
+    githubUrl: 'https://github.com/shanaczane/lasallia',
+    liveUrl: 'https://lasallia.vercel.app/login',
     gradient: 'linear-gradient(135deg, #1b1038 0%, #4c2a9e 55%, #7c5dfa 100%)',
   },
   {
@@ -140,7 +143,8 @@ export const projects: Project[] = [
     description:
       'A web platform connecting pet owners with trusted pet care service providers — book services in a few taps, and providers manage listings and bookings all in one place.',
     tags: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind'],
-    href: '#',
+    githubUrl: 'https://github.com/shanaczane/fursure',
+    liveUrl: 'https://fursure-theta.vercel.app/login',
     gradient: 'linear-gradient(135deg, #101b38 0%, #24449e 55%, #4f7dfa 100%)',
   },
   {
@@ -149,7 +153,8 @@ export const projects: Project[] = [
     description:
       'An e-commerce mobile store system that lets customers buy and sell products right from their mobile devices.',
     tags: ['React Native', 'TypeScript', 'Expo', 'Supabase'],
-    href: '#',
+    githubUrl: 'https://github.com/khaatriinaa/final-project-group13-stylepick',
+    liveUrl: '',
     gradient: 'linear-gradient(135deg, #0d2430 0%, #0e5e63 55%, #22c1a8 100%)',
   },
 ]
