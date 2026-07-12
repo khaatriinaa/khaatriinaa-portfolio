@@ -31,22 +31,27 @@ export default function Header() {
     return () => observer.disconnect()
   }, [])
 
-  // Highlight the nav link of the section currently in view
+  // Highlight the nav link of the section currently in view.
+  // Uses the last section whose top has crossed the header line, rather than
+  // an intersection band, so short sections can't get scrolled past unnoticed.
   useEffect(() => {
     const sections = navLinks
       .map((l) => document.querySelector<HTMLElement>(l.href))
       .filter((s): s is HTMLElement => s !== null)
+    if (sections.length === 0) return
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(`#${entry.target.id}`)
-        }
-      },
-      { rootMargin: '-45% 0px -50% 0px' },
-    )
-    sections.forEach((s) => observer.observe(s))
-    return () => observer.disconnect()
+    const onScroll = () => {
+      const headerH = headerRef.current?.offsetHeight ?? 0
+      let current = sections[0]
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top - headerH <= 1) current = section
+      }
+      setActive(`#${current.id}`)
+    }
+
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   // Lock body scroll while the mobile menu is open
