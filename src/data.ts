@@ -16,8 +16,8 @@ export const site = {
   location: 'Catandala, Ibaan, Batangas',
   resumeUrl: '/Gonzales_Resume.pdf',
   socials: [
-    { label: 'GitHub', href: 'https://github.com/', icon: 'github' },
-    { label: 'LinkedIn', href: 'https://linkedin.com/', icon: 'linkedin' },
+    { label: 'GitHub', href: 'https://github.com/khaatriinaa', icon: 'github' },
+    { label: 'LinkedIn', href: 'https://linkedin.com/in/khaatriinaa', icon: 'linkedin' },
     { label: 'Twitter', href: 'https://twitter.com/', icon: 'twitter' },
     { label: 'Instagram', href: 'https://instagram.com/', icon: 'instagram' },
   ],

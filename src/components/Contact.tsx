@@ -6,6 +6,8 @@ import Icon from './Icon'
 export default function Contact() {
   const ref = useReveal<HTMLElement>()
   const [sent, setSent] = useState(false)
+  const github = site.socials.find((s) => s.label === 'GitHub')
+  const linkedin = site.socials.find((s) => s.label === 'LinkedIn')
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -47,6 +49,26 @@ export default function Contact() {
                 </span>
                 <span>{site.location}</span>
               </li>
+              {github && (
+                <li>
+                  <span className="contact__icon">
+                    <Icon name="github" size={18} />
+                  </span>
+                  <a href={github.href} target="_blank" rel="noreferrer">
+                    @{github.href.split('/').pop()}
+                  </a>
+                </li>
+              )}
+              {linkedin && (
+                <li>
+                  <span className="contact__icon">
+                    <Icon name="linkedin" size={18} />
+                  </span>
+                  <a href={linkedin.href} target="_blank" rel="noreferrer">
+                    @{linkedin.href.split('/').pop()}
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
 
