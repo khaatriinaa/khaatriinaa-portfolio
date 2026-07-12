@@ -142,6 +142,74 @@ p {
 }
 
 /* ==================================================================
+   Background decor
+================================================================== */
+.bg-decor {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg-decor::before,
+.bg-decor::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.32;
+  animation: bg-decor-drift 24s ease-in-out infinite;
+}
+
+.bg-decor::before {
+  width: min(560px, 65vw);
+  aspect-ratio: 1;
+  top: -18%;
+  left: -14%;
+  background: radial-gradient(circle, var(--accent), transparent 68%);
+}
+
+.bg-decor::after {
+  width: min(620px, 70vw);
+  aspect-ratio: 1;
+  bottom: -20%;
+  right: -16%;
+  background: radial-gradient(circle, #6ea8ff, transparent 68%);
+  animation-delay: -12s;
+}
+
+@keyframes bg-decor-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(4%, -3%) scale(1.1);
+  }
+}
+
+.bg-decor__mesh {
+  position: absolute;
+  inset: -4%;
+  background-image: url('./assets/bg-mesh.svg');
+  background-size: cover;
+  background-position: center;
+  mix-blend-mode: screen;
+  opacity: 0.65;
+  animation: bg-decor-flow 30s ease-in-out infinite alternate;
+}
+
+@keyframes bg-decor-flow {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-1%, -1.5%, 0) scale(1.03);
+  }
+}
+
+/* ==================================================================
    Buttons
 ================================================================== */
 .btn {

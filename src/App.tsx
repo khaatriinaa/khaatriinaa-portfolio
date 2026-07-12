@@ -9,6 +9,9 @@ import Footer from './components/Footer'
 export default function App() {
   return (
     <>
+      <div className="bg-decor" aria-hidden="true">
+        <div className="bg-decor__mesh" />
+      </div>
       <Header />
       <main>
         <Hero />
