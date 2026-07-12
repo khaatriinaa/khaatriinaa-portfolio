@@ -28,6 +28,7 @@ export const navLinks = [
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
+  { label: 'Certifications', href: '#certifications' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -156,5 +157,30 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/khaatriinaa/final-project-group13-stylepick',
     liveUrl: '',
     gradient: 'linear-gradient(135deg, #0d2430 0%, #0e5e63 55%, #22c1a8 100%)',
+  },
+]
+
+export interface Certification {
+  provider: string
+  year: string
+  courses: string[]
+}
+
+export const certifications: Certification[] = [
+  {
+    provider: 'DataCamp',
+    year: '2026',
+    courses: [
+      'Introduction to Python Developers',
+      'Intermediate Python for Developers',
+      'Introduction to R',
+      'Intermediate R',
+      'Introduction to the Tidyverse',
+      'Data Manipulation with dplyr',
+      'Joining Data with dplyr',
+      'Introduction to Statistics in R',
+      'Introduction to Data Visualization with ggplot2',
+      'Intermediate Data Visualization with ggplot2',
+    ],
   },
 ]

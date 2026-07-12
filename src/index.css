@@ -946,6 +946,63 @@ p {
 }
 
 /* ==================================================================
+   Certifications
+================================================================== */
+.cert-group {
+  margin-top: 2.4rem;
+}
+
+.cert-group:first-of-type {
+  margin-top: 0;
+}
+
+.cert-group__label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  margin: 0 0 1.2rem;
+}
+
+.cert-group__label span {
+  color: var(--muted);
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.cert-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.4rem 1rem;
+  transition:
+    transform 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    background 0.25s var(--ease);
+}
+
+.cert-badge:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  background: var(--card-hover);
+}
+
+.cert-badge__name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* ==================================================================
    Contact
 ================================================================== */
 .contact__grid {
@@ -1164,6 +1221,10 @@ p {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .cert-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
   .about__grid,
   .contact__grid {
     grid-template-columns: 1fr;
@@ -1194,6 +1255,10 @@ p {
   .projects__grid,
   .about__stats {
     grid-template-columns: 1fr;
+  }
+
+  .cert-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .footer__inner {
