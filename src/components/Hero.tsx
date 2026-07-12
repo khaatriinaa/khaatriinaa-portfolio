@@ -1,10 +1,25 @@
 import photo from '../assets/Formal.png'
 import { site, skills } from '../data'
 import Icon from './Icon'
+import { useTypewriter } from '../hooks/useTypewriter'
 
 export default function Hero() {
   const githubHandle = site.socials.find((s) => s.label === 'GitHub')?.href.split('/').pop()
   const linkedinHandle = site.socials.find((s) => s.label === 'LinkedIn')?.href.split('/').pop()
+
+  const introText = `${site.headlineIntro} `
+  const nameText = site.name
+  const restText = site.headlineRest
+  const { length: typedLength, done: typingDone } = useTypewriter(
+    introText + nameText + restText,
+  )
+
+  const introDone = typedLength >= introText.length
+  const nameDone = typedLength >= introText.length + nameText.length
+
+  const introTyped = introText.slice(0, typedLength)
+  const nameTyped = nameText.slice(0, Math.max(0, typedLength - introText.length))
+  const restTyped = restText.slice(0, Math.max(0, typedLength - introText.length - nameText.length))
 
   return (
     <section id="home" className="hero section">
@@ -15,9 +30,25 @@ export default function Hero() {
           </span>
 
           <h1 className="hero__title hero__enter" style={{ animationDelay: '0.15s' }}>
-            {site.headlineIntro} <span className="text-gradient">{site.name}</span>
-            <br />
-            {site.headlineRest}
+            <span className="hero__title-ghost" aria-hidden="true">
+              {introText}
+              <span className="text-gradient">{nameText}</span>
+              <br />
+              {restText}
+            </span>
+            <span className="hero__title-visible">
+              {introTyped}
+              {!introDone && <span className="typewriter-caret" aria-hidden="true" />}
+              <span className="text-gradient">
+                {nameTyped}
+                {introDone && !nameDone && (
+                  <span className="typewriter-caret" aria-hidden="true" />
+                )}
+              </span>
+              <br />
+              {restTyped}
+              {nameDone && !typingDone && <span className="typewriter-caret" aria-hidden="true" />}
+            </span>
           </h1>
 
           <p className="hero__blurb hero__enter" style={{ animationDelay: '0.25s' }}>
