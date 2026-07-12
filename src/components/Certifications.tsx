@@ -22,13 +22,16 @@ export default function Certifications() {
             </p>
             <div className="cert-grid">
               {cert.courses.map((course, i) => (
-                <div
-                  key={course}
+                <a
+                  key={course.name}
+                  href={course.url}
+                  target="_blank"
+                  rel="noreferrer"
                   className="cert-badge reveal"
                   style={{ transitionDelay: `${(i % 4) * 80}ms` }}
                 >
-                  <span className="cert-badge__name">{course}</span>
-                </div>
+                  <span className="cert-badge__name">{course.name}</span>
+                </a>
               ))}
             </div>
           </div>

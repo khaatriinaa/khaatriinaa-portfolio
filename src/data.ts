@@ -160,10 +160,16 @@ export const projects: Project[] = [
   },
 ]
 
+export interface Course {
+  name: string
+  /** Link to the certificate/statement of accomplishment for this course */
+  url: string
+}
+
 export interface Certification {
   provider: string
   year: string
-  courses: string[]
+  courses: Course[]
 }
 
 export const certifications: Certification[] = [
@@ -171,16 +177,18 @@ export const certifications: Certification[] = [
     provider: 'DataCamp',
     year: '2026',
     courses: [
-      'Introduction to Python Developers',
-      'Intermediate Python for Developers',
-      'Introduction to R',
-      'Intermediate R',
-      'Introduction to the Tidyverse',
-      'Data Manipulation with dplyr',
-      'Joining Data with dplyr',
-      'Introduction to Statistics in R',
-      'Introduction to Data Visualization with ggplot2',
-      'Intermediate Data Visualization with ggplot2',
+      { name: 'Introduction to Python Developers', url: 'https://www.datacamp.com/statement-of-accomplishment/course/9efdde35494f332a185b9b99b971a514d491300a?raw=1' },
+      { name: 'Intermediate Python for Developers', url: 'https://www.datacamp.com/statement-of-accomplishment/course/dfd02646b707d5bb447d35a09122aee6308cc3b0?raw=1' },
+      { name: 'Introduction to R', url: 'https://www.datacamp.com/statement-of-accomplishment/course/a2c17a9982a09fdb77b2ed6618117e1307ae9894?raw=1' },
+      { name: 'Intermediate R', url: 'https://app.datacamp.com/learn/courses/intermediate-r' },
+      { name: 'Introduction to the Tidyverse', url: 'https://www.datacamp.com/statement-of-accomplishment/course/cf9d5f82dec9fe76cf628c20b9a380d7dc82c001?raw=1' },
+      { name: 'Data Manipulation with dplyr', url: 'https://www.datacamp.com/statement-of-accomplishment/course/9453102bd75f1fb6a3c356a9a497483a7a9f2f8b?raw=1' },
+      { name: 'Joining Data with dplyr', url: 'https://www.datacamp.com/statement-of-accomplishment/course/66383d33af84409e9c77c213cf6edc04ecf90e56?raw=1' },
+      { name: 'Introduction to Statistics in R', url: 'https://www.datacamp.com/statement-of-accomplishment/course/79ac080e028cce6fb6f3ea8c9a7cc7dde1fc1309?raw=1' },
+      { name: 'Introduction to Data Visualization with ggplot2', url: 'https://www.datacamp.com/statement-of-accomplishment/course/cb9266c421c5dafe090dfdb7b8572c4f8768f168?raw=1' },
+      { name: 'Intermediate Data Visualization with ggplot2', url: 'https://www.datacamp.com/statement-of-accomplishment/course/cb0055801965b0ac29d960b2401a9a5e942b45fb?raw=1' },
+      { name: 'Introduction to Data Science in Python', url: 'https://www.datacamp.com/statement-of-accomplishment/course/193aca00097c69b820a502384d94278193e067e3?raw=1' },
+      { name: 'Claude Code 101', url: 'https://www.datacamp.com/statement-of-accomplishment/course/d59d4fcb6401741a19589e4b4fb396aad1cf170b?raw=1' },
     ],
   },
 ]
