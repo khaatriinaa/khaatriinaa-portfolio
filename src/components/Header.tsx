@@ -67,7 +67,7 @@ export default function Header() {
       <div className="container header__inner">
         <a href="#home" className="brand" onClick={() => setOpen(false)}>
           <span className="brand__mark">
-            <Icon name="logo" size={18} />
+            <Icon name="logo" size={16} />
           </span>
           {site.brand}
         </a>
