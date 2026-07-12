@@ -3,7 +3,7 @@
 ------------------------------------------------------------------- */
 
 export const site = {
-  brand: 'KhatDev',
+  brand: 'khaatriinaa',
   name: 'Khat',
   fullName: 'Khatrina Joice Gonzales',
   role: 'ASPIRING SOFTWARE ENGINEER',
@@ -33,9 +33,9 @@ export const navLinks = [
 ]
 
 export const stats = [
-  { value: '3+', label: 'Projects Built', icon: 'code' },
+  { value: '10+', label: 'Projects Built', icon: 'code' },
   { value: '10+', label: 'DataCamp Courses', icon: 'shield' },
-  { value: '2', label: 'Seminars Attended', icon: 'calendar' },
+  { value: '8+', label: 'Seminars Attended', icon: 'calendar' },
   { value: '15+', label: 'Tools & Technologies', icon: 'smile' },
 ]
 
@@ -133,7 +133,7 @@ export const projects: Project[] = [
     title: 'Lasallia',
     description:
       "AI-powered hybrid rule-based and NLP-driven library assistant with personalized, content-based book recommendations and a real-time catalog, built for our university's Learning Resource Center.",
-    tags: ['Next.js', 'TypeScript', 'Supabase', 'OpenAI'],
+    tags: ['Next.js', 'TypeScript', 'Supabase', 'OpenAI', 'Python', 'FastAPI', 'Tailwind CSS'],
     githubUrl: 'https://github.com/shanaczane/lasallia',
     liveUrl: 'https://lasallia.vercel.app/login',
     gradient: 'linear-gradient(135deg, #1b1038 0%, #4c2a9e 55%, #7c5dfa 100%)',
