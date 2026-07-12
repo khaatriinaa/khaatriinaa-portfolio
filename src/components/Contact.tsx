@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { site, testimonial } from '../data'
+import { site } from '../data'
 import { useReveal } from '../hooks/useReveal'
 import Icon from './Icon'
 
@@ -48,17 +48,6 @@ export default function Contact() {
                 <span>{site.location}</span>
               </li>
             </ul>
-
-            <figure className="quote-card">
-              <span className="quote-card__mark">
-                <Icon name="quote" size={26} />
-              </span>
-              <blockquote>{testimonial.quote}</blockquote>
-              <figcaption>
-                <strong>{testimonial.author}</strong>
-                <span>{testimonial.role}</span>
-              </figcaption>
-            </figure>
           </div>
 
           <form

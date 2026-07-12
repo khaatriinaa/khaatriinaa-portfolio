@@ -153,10 +153,3 @@ export const projects: Project[] = [
     gradient: 'linear-gradient(135deg, #0d2430 0%, #0e5e63 55%, #22c1a8 100%)',
   },
 ]
-
-export const testimonial = {
-  quote:
-    'Khat is an exceptional developer who delivers high-quality work on time. Great attention to detail and outstanding problem-solving skills.',
-  author: 'Sarah Johnson',
-  role: 'CEO, TechStart',
-}

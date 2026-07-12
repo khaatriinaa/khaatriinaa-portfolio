@@ -78,9 +78,6 @@ const paths: Record<string, React.ReactNode> = {
   ),
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   close: <path d="m6 6 12 12M18 6 6 18" />,
-  quote: (
-    <path d="M7 7c-2.2 1-3.5 3-3.5 5.8V17h5v-5H6c0-1.9 1-3.2 2.5-3.8L7 7Zm9 0c-2.2 1-3.5 3-3.5 5.8V17h5v-5H15c0-1.9 1-3.2 2.5-3.8L16 7Z" />
-  ),
 }
 
 export default function Icon({ name, size = 20 }: IconProps) {
