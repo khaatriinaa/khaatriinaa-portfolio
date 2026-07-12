@@ -18,8 +18,8 @@ export const site = {
   socials: [
     { label: 'GitHub', href: 'https://github.com/khaatriinaa', icon: 'github' },
     { label: 'LinkedIn', href: 'https://linkedin.com/in/khaatriinaa', icon: 'linkedin' },
-    { label: 'Twitter', href: 'https://twitter.com/', icon: 'twitter' },
-    { label: 'Instagram', href: 'https://instagram.com/', icon: 'instagram' },
+    { label: 'Twitter', href: 'https://x.com/khaatriinaa', icon: 'twitter' },
+    { label: 'Instagram', href: 'https://www.instagram.com/khatrinajoice/', icon: 'instagram' },
   ],
 }
 
