@@ -5,6 +5,7 @@
 export const site = {
   brand: 'KhatDev',
   name: 'Khat',
+  fullName: 'Khatrina Joice Gonzales',
   role: 'ASPIRING SOFTWARE ENGINEER',
   headlineIntro: "Hi, I'm",
   headlineRest: 'I build things for the web and beyond.',
@@ -12,7 +13,7 @@ export const site = {
     'A Computer Science student who builds user-centered web and mobile apps — hands-on with React and Next.js on the front end, Node.js and Supabase on the back, and currently exploring Python for data science.',
   email: 'khatrinagonzales4@gmail.com',
   phone: '+63 947 108 7482',
-  location: 'Ibaan, Batangas, Philippines',
+  location: 'Catandala, Ibaan, Batangas',
   resumeUrl: '/Gonzales_Resume.pdf',
   socials: [
     { label: 'GitHub', href: 'https://github.com/', icon: 'github' },

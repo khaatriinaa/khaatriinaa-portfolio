@@ -3,6 +3,9 @@ import { site, skills } from '../data'
 import Icon from './Icon'
 
 export default function Hero() {
+  const githubHandle = site.socials.find((s) => s.label === 'GitHub')?.href.split('/').pop()
+  const linkedinHandle = site.socials.find((s) => s.label === 'LinkedIn')?.href.split('/').pop()
+
   return (
     <section id="home" className="hero section">
       <div className="container hero__grid">
@@ -64,10 +67,10 @@ export default function Hero() {
               <code>
                 <span className="tok-kw">const</span> <span className="tok-fn">developer</span>{' '}
                 = {'{'}
-                {'\n  '}name: <span className="tok-str">'{site.name}'</span>,
-                {'\n  '}skills: [<span className="tok-str">'React'</span>,{' '}
-                <span className="tok-str">'TS'</span>],
-                {'\n  '}passion: <span className="tok-str">'Building things'</span>
+                {'\n  '}name: <span className="tok-str">'{site.fullName}'</span>,
+                {'\n  '}location: <span className="tok-str">'{site.location}'</span>,
+                {'\n  '}github: <span className="tok-str">'@{githubHandle}'</span>,
+                {'\n  '}linkedin: <span className="tok-str">'@{linkedinHandle}'</span>,
                 {'\n'}
                 {'}'};
               </code>
